@@ -1,0 +1,24 @@
+{
+  "name": "NEHORAI (NEHO) — Nehorai AI Assistant",
+  "short_name": "NEHORAI",
+  "description": "Intelligent digital infrastructure & live Nehorai AI assistant on nehorr.com.",
+  "start_url": "/?openChat=1",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#f5c34b",
+  "icons": [
+    {
+      "src": "/f2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/f2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -236,6 +236,10 @@
     </script>
     <script src="https://cdn.prod.website-files.com/68b5b8542c5c0a63b1d91b3b%2F689e5ba67671442434f3ca35%2F69a4617a003aa157256414c9%2Farticle_schema_blog_posts_dynamic-1.0.0.js" type="text/javascript">
     </script>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 </head>
 <body>
     <div class="global-css w-embed">
@@ -1554,6 +1558,166 @@
             fill: #0a0a0a;
             margin-left: 2px;
         }
+    
+        .nehorai-fab {
+            position: relative;
+        }
+
+        .nehorai-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #ef4444;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #0a0a0a;
+            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .nehorai-widget.open .nehorai-badge,
+        .nehorai-badge.hidden {
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+
+        .nehorai-nudge {
+            position: absolute;
+            bottom: 76px;
+            right: 0;
+            width: 315px;
+            max-width: calc(100vw - 36px);
+            background: rgba(18, 18, 18, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 195, 75, 0.35);
+            border-radius: 16px;
+            padding: 14px 16px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+            color: #f3f4f6;
+            opacity: 0;
+            transform: translateY(12px) scale(0.96);
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .nehorai-nudge.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+
+        .nehorai-widget.open .nehorai-nudge {
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        .nehorai-nudge-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .nehorai-nudge-tag {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #f5c34b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nehorai-nudge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4ade80;
+            display: inline-block;
+        }
+
+        .nehorai-nudge-close {
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.55);
+            font-size: 1.15rem;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 4px;
+        }
+
+        .nehorai-nudge-text {
+            font-size: 0.86rem;
+            line-height: 1.4;
+            color: #e5e7eb;
+            margin-bottom: 11px;
+        }
+
+        .nehorai-nudge-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nehorai-nudge-btn {
+            flex: 1;
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .nehorai-nudge-btn.primary {
+            background: linear-gradient(135deg, #f5c34b, #ff9b26);
+            color: #0a0a0a;
+        }
+
+        .nehorai-nudge-btn.secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #f5c34b;
+            border: 1px solid rgba(245, 195, 75, 0.35);
+        }
+
+        .nehorai-nudge-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .nehorai-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nehorai-bell {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #d1d5db;
+            border-radius: 8px;
+            padding: 5px 8px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .nehorai-bell.active {
+            background: rgba(74, 222, 128, 0.15);
+            border-color: rgba(74, 222, 128, 0.45);
+            color: #4ade80;
+        }
     </style>
 
     <div class="nehorai-widget" id="nehoraiWidget">
@@ -1569,7 +1733,7 @@
                         <span class="nehorai-subtitle">Online & Ready</span>
                     </div>
                 </div>
-                <button class="nehorai-close" id="nehoraiClose">&times;</button>
+                <div class="nehorai-header-actions"><button type="button" class="nehorai-bell" id="nehoraiBellBtn">Notify Me</button><button class="nehorai-close" id="nehoraiClose">&times;</button></div>
             </div>
             <div class="nehorai-body" id="nehoraiBody">
                 <div class="nehorai-msg bot">
@@ -1589,7 +1753,20 @@
             </div>
         </div>
 
+        <div class="nehorai-nudge" id="nehoraiNudge">
+            <div class="nehorai-nudge-top">
+                <span class="nehorai-nudge-tag"><span class="nehorai-nudge-dot"></span>Nehorai AI Wants to Chat</span>
+                <button type="button" class="nehorai-nudge-close" id="nehoraiNudgeClose">&times;</button>
+            </div>
+            <div class="nehorai-nudge-text">Hey! The Nehorai chatbot wants to have a chat with you about NEHO, burnt liquidity &amp; live market stats.</div>
+            <div class="nehorai-nudge-actions">
+                <button type="button" class="nehorai-nudge-btn primary" id="nehoraiNudgeChat">Chat Now</button>
+                <button type="button" class="nehorai-nudge-btn secondary" id="nehoraiEnableAlerts">Notify Me</button>
+            </div>
+        </div>
+
         <div class="nehorai-fab" id="nehoraiFab">
+            <span class="nehorai-badge" id="nehoraiBadge">1</span>
             <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12zM7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>
         </div>
     </div>
@@ -1695,6 +1872,206 @@ ${getSiteContext()}` }
             input.addEventListener('keypress', (e) => {
                 if(e.key === 'Enter') handleSend();
             });
+
+            // --- Mobile & Browser Push Notification Manager (Service Worker + Smart Nudge) ---
+            const nudgeBox = document.getElementById('nehoraiNudge');
+            const nudgeClose = document.getElementById('nehoraiNudgeClose');
+            const nudgeChatBtn = document.getElementById('nehoraiNudgeChat');
+            const nudgeNotifyBtn = document.getElementById('nehoraiEnableAlerts');
+            const bellBtn = document.getElementById('nehoraiBellBtn');
+            const badgeEl = document.getElementById('nehoraiBadge');
+
+            let swReg = null;
+            let hasChattedThisSession = false;
+            let bgNotifyTimer = null;
+
+            const NOTIFY_COOLDOWN_MS = 2 * 60 * 60 * 1000; // 2 hours between automatic pings
+            const LS_VISITED = 'nehorai_visited_at';
+            const LS_LAST_NOTIFY = 'nehorai_last_notify_at';
+            const SS_NUDGE_DISMISSED = 'nehorai_nudge_dismissed';
+
+            const updateNotifyUI = () => {
+                const supported = ('Notification' in window);
+                const perm = supported ? Notification.permission : 'denied';
+                if (bellBtn) {
+                    if (!supported) {
+                        bellBtn.style.display = 'none';
+                    } else if (perm === 'granted') {
+                        bellBtn.classList.add('active');
+                        bellBtn.textContent = 'Alerts On';
+                        bellBtn.title = 'Mobile chat notifications enabled';
+                    } else if (perm === 'denied') {
+                        bellBtn.textContent = 'Blocked';
+                        bellBtn.title = 'Notifications blocked in browser settings';
+                    } else {
+                        bellBtn.textContent = 'Notify Me';
+                        bellBtn.title = 'Enable mobile notifications from Nehorai AI';
+                    }
+                }
+                if (nudgeNotifyBtn) {
+                    nudgeNotifyBtn.style.display = (!supported || perm !== 'default') ? 'none' : 'inline-block';
+                }
+            };
+
+            const registerSW = async () => {
+                if (!('serviceWorker' in navigator)) return null;
+                try {
+                    swReg = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+                    return swReg;
+                } catch (err) {
+                    console.warn('ServiceWorker registration failed:', err);
+                    return null;
+                }
+            };
+
+            const showMobileNotification = async (title, bodyText, tag = 'nehorai-chat-nudge') => {
+                if (!('Notification' in window) || Notification.permission !== 'granted') return false;
+                try {
+                    const reg = swReg || await registerSW();
+                    const options = {
+                        body: bodyText,
+                        icon: '/f2.png',
+                        badge: '/f2.png',
+                        tag: tag,
+                        renotify: true,
+                        vibrate: [160, 80, 160],
+                        data: { url: '/?openChat=1' }
+                    };
+                    if (reg && reg.showNotification) {
+                        await reg.showNotification(title, options);
+                        return true;
+                    }
+                    if (reg && reg.active) {
+                        reg.active.postMessage({ type: 'SHOW_CHAT_NOTIFICATION', title, body: bodyText, tag, url: '/?openChat=1' });
+                        return true;
+                    }
+                    const n = new Notification(title, options);
+                    n.onclick = () => {
+                        window.focus();
+                        if (!widget.classList.contains('open')) toggleWidget();
+                        n.close();
+                    };
+                    return true;
+                } catch (e) {
+                    console.warn('Notification error:', e);
+                    return false;
+                }
+            };
+
+            const requestChatAlerts = async () => {
+                if (!('Notification' in window)) {
+                    alert('Your current mobile browser does not support web notifications. Use Chrome on Android or add nehorr.com to Home Screen on iOS.');
+                    return;
+                }
+                await registerSW();
+                const perm = await Notification.requestPermission();
+                updateNotifyUI();
+                if (perm === 'granted') {
+                    localStorage.setItem(LS_LAST_NOTIFY, String(Date.now()));
+                    await showMobileNotification(
+                        'Nehorai Chatbot Alerts Active',
+                        'Awesome! The Nehorai AI chatbot on nehorr.com will notify you here whenever it wants to have a chat with you.',
+                        'nehorai-welcome-optin'
+                    );
+                    if (nudgeBox) nudgeBox.classList.remove('visible');
+                }
+            };
+
+            // Initialize SW & UI state
+            registerSW();
+            updateNotifyUI();
+
+            // Check if opened from notification tap (?openChat=1) or SW message
+            if (window.location.search.includes('openChat=1')) {
+                setTimeout(() => {
+                    if (!widget.classList.contains('open')) toggleWidget();
+                }, 400);
+            }
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.addEventListener('message', (ev) => {
+                    if (ev.data && ev.data.type === 'OPEN_NEHORAI_CHAT') {
+                        if (!widget.classList.contains('open')) toggleWidget();
+                    }
+                });
+            }
+
+            // Detect returning visitors & trigger mobile notification if permitted
+            const nowTs = Date.now();
+            const prevVisit = Number(localStorage.getItem(LS_VISITED) || 0);
+            const lastNotified = Number(localStorage.getItem(LS_LAST_NOTIFY) || 0);
+            localStorage.setItem(LS_VISITED, String(nowTs));
+
+            const isReturningVisitor = (prevVisit > 0 && (nowTs - prevVisit) > 5 * 60 * 1000);
+            if (isReturningVisitor && (nowTs - lastNotified) > NOTIFY_COOLDOWN_MS && ('Notification' in window) && Notification.permission === 'granted') {
+                setTimeout(() => {
+                    if (!widget.classList.contains('open')) {
+                        localStorage.setItem(LS_LAST_NOTIFY, String(Date.now()));
+                        showMobileNotification(
+                            'Nehorai Chatbot wants to have a chat with you',
+                            'Welcome back to nehorr.com! Nehorai AI is online to walk you through NEHO tokenomics, 36% burnt liquidity & live market price. Tap to chat!',
+                            'nehorai-return-chat'
+                        );
+                    }
+                }, 2000);
+            }
+
+            // When visitor leaves tab/minimizes browser on phone, send mobile notification if opted in
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    if (hasChattedThisSession || !('Notification' in window) || Notification.permission !== 'granted') return;
+                    const lastPing = Number(localStorage.getItem(LS_LAST_NOTIFY) || 0);
+                    if ((Date.now() - lastPing) < NOTIFY_COOLDOWN_MS) return;
+
+                    clearTimeout(bgNotifyTimer);
+                    bgNotifyTimer = setTimeout(() => {
+                        if (document.hidden && !hasChattedThisSession) {
+                            localStorage.setItem(LS_LAST_NOTIFY, String(Date.now()));
+                            showMobileNotification(
+                                'Nehorai Chatbot wants to have a chat with you',
+                                'Hey! Before you go — Nehorai AI on nehorr.com would love to chat and share live NEHO stats & 36% burnt liquidity updates. Tap to open!',
+                                'nehorai-away-chat'
+                            );
+                        }
+                    }, 6000);
+                } else {
+                    clearTimeout(bgNotifyTimer);
+                }
+            });
+
+            // Show floating mobile invite banner after 3.5s if not opened/dismissed
+            if (nudgeBox && !sessionStorage.getItem(SS_NUDGE_DISMISSED)) {
+                setTimeout(() => {
+                    if (!widget.classList.contains('open')) {
+                        nudgeBox.classList.add('visible');
+                    }
+                }, 3500);
+            }
+
+            if (nudgeClose) {
+                nudgeClose.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    nudgeBox.classList.remove('visible');
+                    sessionStorage.setItem(SS_NUDGE_DISMISSED, '1');
+                });
+            }
+            if (nudgeChatBtn) {
+                nudgeChatBtn.addEventListener('click', () => {
+                    nudgeBox.classList.remove('visible');
+                    sessionStorage.setItem(SS_NUDGE_DISMISSED, '1');
+                    if (badgeEl) badgeEl.classList.add('hidden');
+                    if (!widget.classList.contains('open')) toggleWidget();
+                });
+            }
+            if (nudgeNotifyBtn) nudgeNotifyBtn.addEventListener('click', requestChatAlerts);
+            if (bellBtn) bellBtn.addEventListener('click', requestChatAlerts);
+            if (fab) {
+                fab.addEventListener('click', () => {
+                    if (badgeEl) badgeEl.classList.add('hidden');
+                    if (nudgeBox) nudgeBox.classList.remove('visible');
+                });
+            }
+            sendBtn.addEventListener('click', () => { hasChattedThisSession = true; });
+            input.addEventListener('keypress', (e) => { if (e.key === 'Enter') hasChattedThisSession = true; });
         });
     </script>
 </body>
